@@ -6,14 +6,85 @@
   <title>朱悦欣 · 个人网站 | 简历与作品集</title>
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <meta name="description" content="朱悦欣的个人网站：西北大学新闻传播学院网络与新媒体（智能传播）专业，个人简历与四次课程作业作品集。">
-  <link rel="stylesheet" href="other/style-nanyang.css?v=18">
+  <link rel="stylesheet" href="other/style-nanyang.css?v=19">
+  <!-- import map 必须在任何 modulepreload / module 脚本之前声明，否则裸路径（three / papercraft/）无法解析 -->
   <script type="importmap">{"imports":{
     "three":"./other/papercraft/three/three.module.js",
     "three/addons/":"./other/papercraft/three/addons/",
     "papercraft/":"./other/papercraft/"
   }}</script>
+  <!-- 3D 村庄所需模块的预加载：与 scene-nanyang.js 的静态 import 一一对应，让浏览器在解析 HTML 时就开始并行下载，缩短等待 -->
+  <link rel="modulepreload" href="other/papercraft/templates/scene-nanyang.js?v=19">
+  <link rel="modulepreload" href="other/papercraft/templates/harness.js">
+  <link rel="modulepreload" href="other/papercraft/three/three.module.js">
+  <link rel="modulepreload" href="other/papercraft/three/three.core.js">
+  <link rel="modulepreload" href="other/papercraft/three/addons/renderers/CSS3DRenderer.js">
+  <link rel="modulepreload" href="other/papercraft/lib/paperkit-2d.js">
+  <link rel="modulepreload" href="other/papercraft/lib/paperkit-3d.js">
+  <link rel="modulepreload" href="other/papercraft/lib/paper-life.js">
+  <link rel="modulepreload" href="other/papercraft/lib/paper-motion.js">
+  <link rel="modulepreload" href="other/papercraft/lib/paper-sound.js">
+  <link rel="modulepreload" href="other/papercraft/examples/countryside.js">
+  <link rel="modulepreload" href="other/papercraft/examples/built-ground.js">
+  <!-- 加载幕样式（内联，不依赖外部 CSS 缓存）：只在桌面会启用 3D 时显示 -->
+  <style id="c3d-boot-css">
+    #c3d-boot{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;
+      background:radial-gradient(120% 90% at 50% 36%,#efe4c8 0%,#e2d3ae 52%,#c9b98f 100%);
+      opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s .55s;color:#3a2a1c}
+    html.c3d-pending #c3d-boot{opacity:1;visibility:visible;transition:opacity .25s ease}
+    html.c3d-pending,html.c3d-pending body{overflow:hidden}
+    #c3d-boot .boot-card{position:relative;text-align:center;padding:30px 42px 26px;max-width:min(86vw,430px);
+      border:1px solid rgba(74,44,30,.5);border-radius:5px 8px 6px 9px;background:#f2e8d0;
+      box-shadow:0 2px 0 rgba(74,44,30,.25),0 18px 40px rgba(60,36,16,.22)}
+    #c3d-boot .boot-card::before{content:"";position:absolute;left:13px;right:13px;top:10px;bottom:10px;
+      border:1px dashed rgba(74,44,30,.28);border-radius:3px 6px 4px 7px;pointer-events:none}
+    #c3d-boot .boot-kicker{display:block;font:600 11.5px/1.4 -apple-system,"Microsoft YaHei",sans-serif;letter-spacing:.22em;color:#9c4c31}
+    #c3d-boot .boot-title{display:block;margin:10px 0 16px;font-family:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;
+      font-size:clamp(20px,2.6vw,26px);font-weight:700;letter-spacing:.05em;color:#2f4a37}
+    #c3d-boot .boot-bar{display:block;position:relative;height:6px;border-radius:99px;background:rgba(74,44,30,.14);overflow:hidden}
+    #c3d-boot .boot-bar i{position:absolute;top:0;left:-38%;width:38%;height:100%;border-radius:99px;
+      background:linear-gradient(90deg,#c8a24a,#b9603f);animation:c3d-boot-run 1.35s cubic-bezier(.45,.05,.35,1) infinite}
+    @keyframes c3d-boot-run{0%{left:-38%}100%{left:100%}}
+    #c3d-boot .boot-sub{display:block;margin-top:14px;font:12.5px/1.6 -apple-system,"Microsoft YaHei",sans-serif;color:#6b5a44}
+    @media (prefers-reduced-motion:reduce){#c3d-boot .boot-bar i{animation:none;left:0;width:100%}}
+  </style>
+  <script>
+    // 3D 村庄「加载幕」：在首次绘制前同步判断本机是否会启用 3D（条件与 scene-nanyang.js 保持一致），
+    // 会启用 → 先盖一张纸质加载卡片，等村庄搭好淡出；避免「先闪一下平面纸卡、几秒后才跳成 3D 村庄」。
+    // 窄屏 / 减弱动效 / 无 WebGL / 双击 file:// 打开 → 不加幕，直接显示普通纸卡流（原本的降级版）。
+    (function () {
+      var d = document.documentElement;
+      if (location.protocol === 'file:') return;
+      try {
+        if (!matchMedia('(min-width: 901px)').matches) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var c = document.createElement('canvas');
+        var gl = c.getContext('webgl2') || c.getContext('webgl');
+        if (!gl) return;
+        // 立即释放这个探测用上下文，不和场景抢 GPU 资源
+        var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+      } catch (e) { return; }
+      d.className += ' c3d-pending';
+      window.__c3dBootDone = function () {
+        clearTimeout(window.__c3dBootTimer);
+        d.classList.remove('c3d-pending');
+      };
+      // 兜底：脚本下载失败或超过 12 秒仍未就绪时自动撤幕，直接展示普通纸卡内容
+      window.__c3dBootTimer = setTimeout(window.__c3dBootDone, 12000);
+    })();
+  </script>
 </head>
 <body>
+
+  <!-- 3D 村庄加载幕（仅桌面 3D 启用时短暂出现，场景就绪后淡出；降级/无脚本时不显示） -->
+  <div id="c3d-boot" aria-hidden="true">
+    <div class="boot-card">
+      <span class="boot-kicker">脆皮烤乳朱 · 个人网站</span>
+      <span class="boot-title">南洋小村落正在搭起来</span>
+      <span class="boot-bar"><i></i></span>
+      <span class="boot-sub">树屋、宝箱、小猪和小信箱马上就到…</span>
+    </div>
+  </div>
 
   <!-- ============ 3D 世界：南洋复古森系 · 热带雨林树屋（整页连续背景） ============ -->
   <div id="world" aria-hidden="true"></div>
@@ -48,9 +119,9 @@
       if (!hasWebGL) { fallback(); return; }
       // 说明：窄屏(≤900px)/减弱动效时，scene 内部不启用 CSS3D 文字卡，走普通纸卡降级流。
       window.addEventListener('error', function (e) {
-        if (e && e.message && /papercraft|three|css3d|module/i.test(e.message)) fallback();
+        if (e && e.message && /papercraft|three|css3d|module/i.test(e.message)) { if (window.__c3dBootDone) window.__c3dBootDone(); fallback(); }
       });
-      import('./other/papercraft/templates/scene-nanyang.js?v=18').catch(function () { fallback(); });
+      import('./other/papercraft/templates/scene-nanyang.js?v=19').catch(function () { if (window.__c3dBootDone) window.__c3dBootDone(); fallback(); });
     })();
   </script>
 
@@ -400,6 +471,6 @@
     </div>
   </div>
 
-  <script src="other/main.js?v=18"></script>
+  <script src="other/main.js?v=19"></script>
 </body>
 </html>

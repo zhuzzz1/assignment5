@@ -665,9 +665,15 @@ if (css3dHost && !REDUCED && matchMedia('(min-width: 901px)').matches) {
     });
     Css3dReady = true;
     document.body.classList.add('has-css3d');
+    // 3D 已就绪：撤掉首屏加载幕（CSS 里会淡出），露出正在展开的村庄
+    if (window.__c3dBootDone) window.__c3dBootDone(); else document.documentElement.classList.remove('c3d-pending');
     if (typeof window.openC3dHashIfAny === 'function') setTimeout(window.openC3dHashIfAny, 80);
-  } catch (e) { /* 失败则退回普通流页面 */ }
+  } catch (e) { /* 失败则退回普通流页面 */
+    if (window.__c3dBootDone) window.__c3dBootDone();
+  }
 }
+// 没有启用 CSS3D（例如加载途中窗口被缩到窄屏）：同样撤掉加载幕，直接显示普通流
+if (!Css3dReady && window.__c3dBootDone) window.__c3dBootDone();
 
 // ---- 7. 有生命的世界：飘落叶片 + 萤火（南洋雨林的黄昏），可减弱 -------------
 if (!flags.TEST && !REDUCED) {
