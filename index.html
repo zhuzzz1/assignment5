@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>朱悦欣 · 个人网站 | 简历与作品集</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <meta name="description" content="朱悦欣的个人网站：西北大学新闻传播学院网络与新媒体（智能传播）专业，个人简历与四次课程作业作品集。">
+  <link rel="stylesheet" href="other/style-nanyang.css?v=18">
+  <script type="importmap">{"imports":{
+    "three":"./other/papercraft/three/three.module.js",
+    "three/addons/":"./other/papercraft/three/addons/",
+    "papercraft/":"./other/papercraft/"
+  }}</script>
+</head>
+<body>
+
+  <!-- ============ 3D 世界：南洋复古森系 · 热带雨林树屋（整页连续背景） ============ -->
+  <div id="world" aria-hidden="true"></div>
+  <div id="veil" aria-hidden="true"></div>
+  <div id="world-fallback" aria-hidden="true"></div>
+  <!-- CSS3D 立体文字卡层：与 WebGL 世界共用相机，文字融进 3D 空间 -->
+  <div id="css3d-layer" aria-hidden="true"></div>
+  <script type="module">
+    (function () {
+      var fallback = function () { document.getElementById('world-fallback').style.display = 'block'; };
+      // 直接双击 index.html（file://）时，浏览器会拦截 ES module，3D 村庄无法加载：
+      // 弹出明显提示，告诉本人改走 START-PREVIEW.bat / 部署后的网址。
+      if (location.protocol === 'file:') {
+        document.documentElement.className += ' is-file';
+        var st = document.createElement('style');
+        st.textContent = '#file-notice{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;max-width:min(680px,92vw);padding:14px 44px 14px 18px;background:#faf3e2;color:#332a1c;border:1.5px solid #8a5a3a;border-radius:14px;box-shadow:0 12px 30px rgba(60,36,16,.28);font:14px/1.7 -apple-system,"Microsoft YaHei",sans-serif;text-align:left}#file-notice b{color:#9c4c31}#file-notice code{background:#efe4c8;padding:1px 6px;border-radius:5px;font-size:13px}#file-notice button{position:absolute;right:10px;top:8px;border:0;background:none;font-size:20px;line-height:1;color:#8a5a3a;cursor:pointer}';
+        document.head.appendChild(st);
+        var notice = function () {
+          if (document.getElementById('file-notice')) return;
+          var d = document.createElement('div');
+          d.id = 'file-notice'; d.setAttribute('role', 'status');
+          d.innerHTML = '<b>你正在直接双击打开 index.html（file://）</b>，浏览器会拦截 3D 脚本，所以只看到普通纸卡版本。<br>看 3D 村庄（宝箱 / 小猪 / 小信箱）请：关闭本页 → 双击站点文件夹里的 <code>START-PREVIEW.bat</code>，它会自动打开 <code>http://127.0.0.1:8080/index.html</code>。<br>（部署到 GitHub Pages 后用网址打开即正常；手机端与减弱动效本来就显示本页的普通纸卡流。）<button type="button" aria-label="关闭提示">×</button>';
+          d.querySelector('button').onclick = function () { d.remove(); };
+          document.body.appendChild(d);
+        };
+        if (document.body) notice(); else document.addEventListener('DOMContentLoaded', notice);
+        fallback();
+        return;
+      }
+      var canvasTest = document.createElement('canvas');
+      var hasWebGL = !!(canvasTest.getContext('webgl2') || canvasTest.getContext('webgl'));
+      if (!hasWebGL) { fallback(); return; }
+      // 说明：窄屏(≤900px)/减弱动效时，scene 内部不启用 CSS3D 文字卡，走普通纸卡降级流。
+      window.addEventListener('error', function (e) {
+        if (e && e.message && /papercraft|three|css3d|module/i.test(e.message)) fallback();
+      });
+      import('./other/papercraft/templates/scene-nanyang.js?v=18').catch(function () { fallback(); });
+    })();
+  </script>
+
+  <div class="page">
+
+  <!-- ============ 顶部导航 ============ -->
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="index.html">
+        <span class="seal">朱</span>
+        <span class="brand-text">朱悦欣 · 个人网站</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="active">首页</a>
+        <a href="#works">作品集</a>
+        <a href="#resume">简历</a>
+        <a href="#contact">联系我</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============ 3D 首屏舞台：这些卡片会被复制进 3D 世界 ============ -->
+  <section class="stage">
+    <div class="wrap stage-grid">
+
+      <div class="stage-hero" id="c3d-hero">
+        <span class="hero-tag">西北大学 · 新闻传播学院 · 网络与新媒体（智能传播）2025 级</span>
+        <h1><span class="h-line">你好呀～<span class="nw">我是<span class="accent">脆皮烤乳朱</span>，</span></span><span class="h-line">跟我一起用<span class="nw">内容与交互</span>，</span><span class="h-line">来记录<span class="nw">传播的样子</span>吧</span></h1>
+        <p class="hero-desc">
+          我喜欢把传播学理论做成能动手玩的网页，也喜欢在公众号、社团和基层实践里把内容真正送到人面前。
+          这里收录了我的个人简历，以及四次课程作业作品，欢迎点开看看。
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#works">查看作品集 →</a>
+          <a class="btn btn-ghost" href="#resume">查看简历</a>
+        </div>
+      </div>
+
+      <div class="stage-photo" id="c3d-note">
+        <div class="frame">
+          <img src="images/avatar.jpg" alt="朱悦欣个人照片">
+        </div>
+        <div class="badge"><b>朱悦欣</b>新媒体 · 交互 · 传播</div>
+        <!-- 可爱小猪贴纸：呼应昵称「脆皮烤乳朱」，内联 SVG 剪纸风，无版权风险 -->
+        <div class="pig-sticker" aria-hidden="true" title="脆皮烤乳朱">
+          <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+            <path d="M13 23 L9 8 L26 16 Z" fill="#d98b7d"/>
+            <path d="M51 23 L55 8 L38 16 Z" fill="#d98b7d"/>
+            <ellipse cx="32" cy="35" rx="23" ry="20" fill="#e8a9a0"/>
+            <path d="M21 30 q3-3 6 0" stroke="#5a2a22" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M37 30 q3-3 6 0" stroke="#5a2a22" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <ellipse cx="18" cy="38" rx="4" ry="2.6" fill="#c96f62" opacity=".55"/>
+            <ellipse cx="46" cy="38" rx="4" ry="2.6" fill="#c96f62" opacity=".55"/>
+            <ellipse cx="32" cy="42" rx="8.5" ry="6.5" fill="#d98b7d"/>
+            <ellipse cx="29" cy="42" rx="1.5" ry="2.3" fill="#9c4c31"/>
+            <ellipse cx="35" cy="42" rx="1.5" ry="2.3" fill="#9c4c31"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stage-stats" id="c3d-stats">
+        <div class="stat"><div class="num">3500+</div><div class="lbl">公众号推送总阅读量</div></div>
+        <div class="stat"><div class="num">300+</div><div class="lbl">统筹社团成员规模</div></div>
+        <div class="stat"><div class="num">4</div><div class="lbl">课程作业代表作</div></div>
+        <div class="stat"><div class="num">6</div><div class="lbl">竞赛获奖 · 校 / 区 / 全国</div></div>
+      </div>
+
+    </div>
+    <div class="scroll-cue" aria-hidden="true">向下滚动，走进这片纸艺雨林 ↓</div>
+  </section>
+
+  <!-- ============ 作品集 ============ -->
+  <section id="works">
+    <div class="wrap">
+      <div id="c3d-works-all">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">PORTFOLIO</span>
+        <h2 class="sec-title">四次作业，四个作品</h2>
+        <p class="sec-sub">每张卡片对应一次课程作业，点击「查看作品」会在新窗口打开对应的 GitHub Pages 在线页面；也可以进入详情页了解作品背景与技术思路。</p>
+      </div>
+
+      <div class="works-grid">
+
+        <article class="work-card reveal" id="c3d-work1">
+          <a class="work-cover" href="index01.html" aria-label="作品一详情">
+            <img src="images/work1-cover.jpg" alt="《西游记》名著鉴赏网页封面：红金落日下持金箍棒的行者与云海群山">
+            <span class="tag">Assignment 01 · 名著鉴赏</span>
+          </a>
+          <div class="work-body">
+            <span class="work-no">WORK 01</span>
+            <h3>《西游记》名著鉴赏网页</h3>
+            <p>以中国古典名著《西游记》为主题的单页鉴赏网站，包含作者简介、故事梗概、文学价值与后世影响四个板块，采用中式排版与图文叙事。</p>
+            <div class="work-meta">
+              <span class="chip">HTML / CSS</span><span class="chip">内容编排</span><span class="chip">名著赏析</span>
+            </div>
+            <a class="work-link" href="https://zhuzzz1.github.io/" target="_blank" rel="noopener noreferrer">查看作品 <span class="arrow">→</span></a>
+          </div>
+        </article>
+
+        <article class="work-card reveal" id="c3d-work2">
+          <a class="work-cover" href="index02.html" aria-label="作品二详情">
+            <img src="images/work2-cover.jpg" alt="个人博客封面：墨绿书桌上的笔记本电脑、咖啡、翻开的书与绿植">
+            <span class="tag">Assignment 02 · 个人博客</span>
+          </a>
+          <div class="work-body">
+            <span class="work-no">WORK 02</span>
+            <h3>个人博客：记录学习与生活</h3>
+            <p>纯 HTML + CSS + 原生 JS 搭建的个人博客，已发布 16 篇文章，覆盖新媒体理论、交互设计、前端技术与竞赛实训，支持分类筛选与站内搜索。</p>
+            <div class="work-meta">
+              <span class="chip">HTML / CSS / JS</span><span class="chip">博客系统</span><span class="chip">内容运营</span>
+            </div>
+            <a class="work-link" href="https://zhuzzz1.github.io/assignment2.github.io/" target="_blank" rel="noopener noreferrer">查看作品 <span class="arrow">→</span></a>
+          </div>
+        </article>
+
+        <article class="work-card reveal" id="c3d-work3">
+          <a class="work-cover" href="index03.html" aria-label="作品三详情">
+            <img src="images/work3-cover.jpg" alt="传播学三理论交互讲解封面：深蓝夜色中发光屏幕、榜单卡片与人群螺旋漩涡">
+            <span class="tag">Assignment 03 · 交互讲解</span>
+          </a>
+          <div class="work-body">
+            <span class="work-no">WORK 03</span>
+            <h3>传播学三理论交互讲解</h3>
+            <p>把拟态环境、议程设置、沉默的螺旋三个理论做成可动手操作的交互页面：拖拽筛选、榜单排序、40 人实时人群模拟，让抽象理论变成可感知的体验。</p>
+            <div class="work-meta">
+              <span class="chip">交互设计</span><span class="chip">动态模拟</span><span class="chip">传播学</span>
+            </div>
+            <a class="work-link" href="https://zhuzzz1.github.io/assignment3/" target="_blank" rel="noopener noreferrer">查看作品 <span class="arrow">→</span></a>
+          </div>
+        </article>
+
+        <article class="work-card reveal" id="c3d-work4">
+          <a class="work-cover" href="index04.html" aria-label="作品四详情">
+            <img src="images/work4-0.jpg" alt="流言、小道消息与乡村舆论场封面">
+            <span class="tag">Assignment 04 · 悬疑风格展示</span>
+          </a>
+          <div class="work-body">
+            <span class="work-no">WORK 04</span>
+            <h3>流言、小道消息与乡村舆论场</h3>
+            <p>以《喜鹊谋杀案》为切口的 8 页悬疑推理风格课程展示，从传播机制、刻板印象、非正式网络到群体极化，拆解小镇流言背后的传播学密码。</p>
+            <div class="work-meta">
+              <span class="chip">悬疑视觉</span><span class="chip">案例分析</span><span class="chip">群体传播</span>
+            </div>
+            <a class="work-link" href="https://zhuzzz1.github.io/assignment4.github.io/" target="_blank" rel="noopener noreferrer">查看作品 <span class="arrow">→</span></a>
+          </div>
+        </article>
+
+      </div>
+      </div><!-- /#c3d-works-all -->
+    </div>
+  </section>
+
+  <!-- ============ 简历 ============ -->
+  <section id="resume">
+    <div class="wrap">
+      <div id="c3d-resume">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">RESUME</span>
+        <h2 class="sec-title">个人简历</h2>
+        <p class="sec-sub">以下信息整理自本人简历及本人补充的竞赛获奖情况；为保护隐私，页面不展示手机号，邮箱在站点联系区以邮件方式提供，完整简历可在课堂汇报时提供。</p>
+      </div>
+
+      <div class="resume-grid">
+        <div>
+          <div class="paper-card paper-card--soft reveal">
+            <h3 style="font-family:var(--font-serif);font-size:22px;color:var(--green);margin:0 0 18px">基本信息</h3>
+            <ul class="info-list">
+              <li><span class="k">姓名</span><span class="v">朱悦欣</span></li>
+              <li><span class="k">昵称</span><span class="v">脆皮烤乳朱</span></li>
+              <li><span class="k">专业</span><span class="v">网络与新媒体（智能传播）2025 级</span></li>
+              <li><span class="k">院校</span><span class="v">西北大学 新闻传播学院（2025.09–2029.06）</span></li>
+            </ul>
+          </div>
+
+          <div class="paper-card paper-card--soft reveal" style="margin-top:24px;">
+            <h3 style="font-family:var(--font-serif);font-size:22px;color:var(--green);margin:0 0 18px">专业技能</h3>
+            <div class="skill-grid">
+              <div class="skill-box">
+                <h5>新媒体运营</h5>
+                <p>熟练掌握新媒体排版工具与公众号后台操作，具备采访与报道策划能力、新闻敏感性，能统筹运营数据并分析。</p>
+              </div>
+              <div class="skill-box">
+                <h5>办公软件</h5>
+                <p>熟练使用 Word、Excel、PPT 等日常办公软件，可独立完成推送排版、数据整理与汇报材料。</p>
+              </div>
+              <div class="skill-box">
+                <h5>内容与交互</h5>
+                <p>掌握 HTML / CSS / 原生 JS 基础，能完成交互式网页与课程作品，了解新媒体交互设计方法。</p>
+              </div>
+              <div class="skill-box">
+                <h5>语言与综合素养</h5>
+                <p>普通话二级甲等；具备良好的沟通与学习能力，踏实负责、思维活跃，重视团队协作与文字表达。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-card paper-card--soft reveal">
+          <h3>实践经历</h3>
+          <div class="exp-item">
+            <div class="exp-time">2025.09 – 至今</div>
+            <h4>校学生会媒体中心 · 运营 / 编辑</h4>
+            <div class="exp-org">西北大学</div>
+            <p>负责校学生会微信公众号编辑排版，截至目前独立完成多篇推送任务，总阅读量 3500+、转发量 200+，个人考核优秀。</p>
+          </div>
+          <div class="exp-item">
+            <div class="exp-time">2026.05 – 至今</div>
+            <h4>校唐仲英爱心社志愿者部 · 负责人</h4>
+            <div class="exp-org">西北大学</div>
+            <p>组织社团成员参与志愿活动，统筹 300+ 社团成员的各项日常事务，对接具体志愿活动；参与“薪火信箱”“小红帽大学游”“手拉手支教”等项目。</p>
+          </div>
+          <div class="exp-item">
+            <div class="exp-time">2026.01.26 – 2026.02.28</div>
+            <h4>宝鸡市渭滨区神农镇政府 · 见习大学生</h4>
+            <div class="exp-org">基层政务实践</div>
+            <p>负责镇街机关单位换届资料整理，并向 200 余名高中生开展校园宣讲；在基层工作中锻炼实践能力，考评结果优秀。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="awards reveal">
+        <div class="awards-head">
+          <span class="sec-kicker">AWARDS</span>
+          <h3 class="awards-title">竞赛与荣誉</h3>
+          <p class="awards-sub">在校级、区级与全国性赛事中参与内容创作、视频剪辑与项目实践，以下为主要获奖情况（按时间倒序）。</p>
+        </div>
+        <div class="awards-grid">
+
+          <article class="award-card">
+            <div class="award-top"><span class="award-time">2026.11</span><span class="award-badge lv-gold">校金奖</span></div>
+            <h4>大学生新文科实践创新大赛</h4>
+            <p class="award-role">参赛选手 · 团队作品</p>
+            <p class="award-work">《劳育聚善，逐梦童行—义卖助学实践项目》</p>
+          </article>
+
+          <article class="award-card">
+            <div class="award-top"><span class="award-time">2026.11</span><span class="award-badge lv-silver">校银奖</span></div>
+            <h4>大学生新文科实践创新大赛</h4>
+            <p class="award-role">参赛选手 · 团队作品</p>
+            <p class="award-work">《小红帽大学游—乡村教育研学的数字公益创新路径》</p>
+          </article>
+
+          <article class="award-card">
+            <div class="award-top"><span class="award-time">2026.11</span><span class="award-badge lv-silver">二等奖</span></div>
+            <h4>第六届全国大学生技术创新创业大赛</h4>
+            <p class="award-role">参赛选手</p>
+            <p class="award-work">《“青禾乡野”—岚皋县枣树村农林牧副渔旅全产业链赋能计划》</p>
+          </article>
+
+          <article class="award-card">
+            <div class="award-top"><span class="award-time">2026.10</span><span class="award-badge lv-bronze">三等奖</span></div>
+            <h4>宝鸡市渭滨区短视频大赛</h4>
+            <p class="award-role">参赛选手 · 团队作品（负责剪辑）</p>
+            <p class="award-work">《一川渭水，万古风华》</p>
+          </article>
+
+          <article class="award-card">
+            <div class="award-top"><span class="award-time">2026.09</span><span class="award-badge lv-gold">一等奖</span></div>
+            <h4>第七届大学生财经素养大赛</h4>
+            <p class="award-role">参赛选手</p>
+          </article>
+
+          <article class="award-card">
+            <div class="award-top"><span class="award-time">2025.12</span><span class="award-badge lv-bronze">三等奖</span></div>
+            <h4>西安西咸新区短视频摄影大赛</h4>
+            <p class="award-role">五人团队（文案 / 媒体运营）</p>
+            <p class="award-work">《风雅千年》</p>
+          </article>
+
+        </div>
+      </div>
+      </div><!-- /#c3d-resume -->
+    </div>
+  </section>
+
+  <!-- ============ 联系 ============ -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact reveal" id="c3d-contact">
+        <div class="contact-pig" aria-hidden="true">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M13 23 L9 8 L26 16 Z" fill="#e8b7ae"/>
+            <path d="M51 23 L55 8 L38 16 Z" fill="#e8b7ae"/>
+            <ellipse cx="32" cy="35" rx="23" ry="20" fill="#f2cdc6"/>
+            <path d="M21 30 q3-3 6 0" stroke="#5a2a22" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M37 30 q3-3 6 0" stroke="#5a2a22" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="18" cy="38" rx="4" ry="2.6" fill="#d9897c" opacity=".5"/>
+            <ellipse cx="46" cy="38" rx="4" ry="2.6" fill="#d9897c" opacity=".5"/>
+            <ellipse cx="32" cy="42" rx="8.5" ry="6.5" fill="#e8b7ae"/>
+            <ellipse cx="29" cy="42" rx="1.5" ry="2.3" fill="#c96f62"/>
+            <ellipse cx="35" cy="42" rx="1.5" ry="2.3" fill="#c96f62"/>
+          </svg>
+        </div>
+        <h2>一起做点有意思的内容</h2>
+        <p>欢迎交流新媒体运营、交互设计、传播学实践，或课程作业合作。</p>
+        <p class="contact-email">邮箱：<a href="mailto:2461118562@qq.com">2461118562@qq.com</a></p>
+        <div class="contact-links">
+          <a class="btn btn-ghost" href="mailto:2461118562@qq.com">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            邮箱联系
+          </a>
+          <a class="btn btn-ghost" href="https://zhuzzz1.github.io/assignment5/" target="_blank" rel="noopener noreferrer" title="本作业部署后的 GitHub Pages 地址（部署前为 404）">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
+            我的 GitHub Pages
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/zhuzzz1/assignment5" target="_blank" rel="noopener noreferrer" title="本作业的 GitHub 仓库（新建仓库后可用）">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.68 5.39-5.24 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub 仓库
+          </a>
+          <!-- 说明：上面两个链接按「新建仓库 assignment5」的部署方案填写（Pages 地址 https://zhuzzz1.github.io/assignment5/）。
+               若最终仓库名不同（例如 assignment5.github.io，或放进 zhuzzz1.github.io 仓库的 assignment5/ 子目录），
+               只需改这两个 href 的仓库名部分；四个作品的链接不要动。 -->
+          <a class="btn btn-ghost" href="#works">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            回到作品集
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>© 2026 朱悦欣 · 个人网站（课程作业 assignment5）</div>
+      <div class="foot-line">西北大学新闻传播学院 · 网络与新媒体（智能传播） · 本网站仅用于课程学习与作品展示</div>
+    </div>
+  </footer>
+
+  </div><!-- /.page -->
+
+  <!-- ============ 场景物件标签（由 scene-nanyang.js 按 3D 投影定位） ============ -->
+  <div id="scene-labels"></div>
+  <div class="scene-hint" aria-hidden="true">
+    <span class="scene-hint-main">点击村里的小纸牌放大阅读 · 宝箱开启作品 · 小猪看简历 · 信箱联系我</span>
+    <span class="scene-hint-copy">© 2026 朱悦欣 · 课程作业 assignment5</span>
+  </div>
+
+  <!-- ============ 场景微缩纸牌 · 点击放大灯箱 ============ -->
+  <div id="zoom-modal" class="zoom-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="放大查看卡片内容">
+    <div class="zoom-backdrop" data-zoom-close></div>
+    <div class="zoom-panel" role="document">
+      <div class="zoom-bar">
+        <span class="zoom-bar-title">✦ 放大查看</span>
+        <button class="zoom-close" type="button" data-zoom-close aria-label="关闭放大视图">×</button>
+      </div>
+      <div id="zoom-content" class="zoom-content"></div>
+    </div>
+  </div>
+
+  <script src="other/main.js?v=18"></script>
+</body>
+</html>

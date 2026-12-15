@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品三 · 传播学三理论交互讲解 | 朱悦欣</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <meta name="description" content="Assignment 03：拟态环境、议程设置、沉默的螺旋三理论交互讲解页面，拖拽、滑块与人群模拟。">
+  <link rel="stylesheet" href="other/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="index.html"><span class="seal">朱</span><span class="brand-text">朱悦欣 · 个人网站</span></a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="index.html#works">作品集</a>
+        <a href="index.html#resume">简历</a>
+        <a href="index.html#contact">联系我</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="detail-hero">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">首页</a> / <a href="index.html#works">作品集</a> / 作品 03</div>
+      <span class="sec-kicker">ASSIGNMENT 03 · 交互讲解</span>
+      <h1>传播学三理论交互讲解</h1>
+      <p class="lead">把拟态环境、议程设置、沉默的螺旋三个经典理论做成一条递进的交互叙事线：先“对照认知”，再“拖拽排序”，最后“动态模拟”，让抽象概念在动手操作中被理解。</p>
+      <div class="detail-tags">
+        <span class="chip">交互设计</span><span class="chip">拖拽排序</span><span class="chip">实时模拟</span><span class="chip">传播学理论</span><span class="chip">纯前端</span>
+      </div>
+      <div class="detail-cover">
+        <img src="images/work3-cover.jpg" alt="传播学三理论交互讲解封面：深蓝夜色中发光屏幕、榜单卡片与人群螺旋漩涡">
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap detail-body">
+    <article class="detail-prose">
+      <h2 id="sec-intro">作品简介</h2>
+      <p>页面以“媒介如何塑造我们眼中的世界”为核心问题，按认知递进设计三个章节，每个章节都配有可操作的交互组件，而不是静态文字堆砌。三个理论之间形成逻辑链条：媒介构建拟态环境 → 媒介决定议题的可见度 → 意见气候影响个体是否表达。</p>
+
+      <h2 id="sec-modules">三个交互模块</h2>
+      <ul>
+        <li><strong>拟态环境 · 对照认知：</strong>通过拖拽筛选与滑块调节，对照“真实环境”与“媒介呈现环境”，理解李普曼在《舆论》（1922）中提出的“拟态环境”概念。</li>
+        <li><strong>议程设置 · 拖拽榜单：</strong>拖动议题卡片调整报道权重，配合时间轴观察媒介报道量如何影响公众心中的议题重要性，呼应麦库姆斯与肖 1972 年教堂山研究。</li>
+        <li><strong>沉默的螺旋 · 动态模拟：</strong>40 个小人组成实时人群，通过四个滑块调节参数，观察“优势意见”如何自我强化、弱势意见如何逐渐沉默，还原诺尔-诺依曼 1974 年的理论模型。</li>
+      </ul>
+
+      <h2 id="sec-design">设计思路</h2>
+      <p>我没有把三个理论做成三个孤立的科普页，而是用“认知—排序—模拟”的递进体验串起来：第一步让用户看见差异，第二步让用户亲手调整权重，第三步让用户观察群体层面的结果。每个模块都保留理论出处、核心概念与现实案例，保证趣味性之外的学术准确性。</p>
+
+      <h2 id="sec-gain">我的收获</h2>
+      <p>这是我第一次较完整地做“交互即讲解”的页面：要同时考虑信息架构、交互反馈、参数边界和移动端适配。尤其是人群模拟模块，需要把理论变量翻译成用户能理解的滑块，并让结果变化直观可见，这让我对“交互设计服务于理解”有了更具体的体会。</p>
+    </article>
+
+    <aside class="detail-side">
+      <div class="side-card">
+        <h4>作品信息</h4>
+        <ul class="info-list">
+          <li><span class="k">类型</span><span class="v">课程作业 · 交互讲解页</span></li>
+          <li><span class="k">理论</span><span class="v">拟态环境 / 议程设置 / 沉默的螺旋</span></li>
+          <li><span class="k">技术</span><span class="v">HTML / CSS / 原生 JS</span></li>
+          <li><span class="k">部署</span><span class="v">GitHub Pages</span></li>
+        </ul>
+        <nav class="side-toc" aria-label="本页目录">
+          <h5>本页目录</h5>
+          <a href="#sec-intro">作品简介</a>
+          <a href="#sec-modules">三个交互模块</a>
+          <a href="#sec-design">设计思路</a>
+          <a href="#sec-gain">我的收获</a>
+        </nav>
+        <a class="btn btn-primary" href="https://zhuzzz1.github.io/assignment3/" target="_blank" rel="noopener noreferrer">在新窗口查看原作业 ↗</a>
+        <a class="btn btn-ghost" href="index.html#works">返回作品集</a>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="wrap detail-nav">
+    <a href="index02.html"><div class="dn-label">← 上一个作品</div><div class="dn-title">02 · 个人博客</div></a>
+    <a class="dn-next" href="index04.html"><div class="dn-label">下一个作品 →</div><div class="dn-title">04 · 流言与乡村舆论场</div></a>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 朱悦欣 · 个人网站（课程作业 assignment5）</div>
+  </footer>
+  <script src="other/main.js"></script>
+</body>
+</html>

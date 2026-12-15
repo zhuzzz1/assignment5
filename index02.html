@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品二 · 个人博客 | 朱悦欣</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <meta name="description" content="Assignment 02：纯 HTML + CSS + 原生 JS 个人博客，16 篇文章，覆盖新媒体理论、交互设计、前端技术与竞赛实训。">
+  <link rel="stylesheet" href="other/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="index.html"><span class="seal">朱</span><span class="brand-text">朱悦欣 · 个人网站</span></a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="index.html#works">作品集</a>
+        <a href="index.html#resume">简历</a>
+        <a href="index.html#contact">联系我</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="detail-hero">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">首页</a> / <a href="index.html#works">作品集</a> / 作品 02</div>
+      <span class="sec-kicker">ASSIGNMENT 02 · 个人博客</span>
+      <h1>个人博客：记录学习与生活</h1>
+      <p class="lead">一个用纯 HTML + CSS + 原生 JS 搭起来的个人博客，已持续更新 16 篇文章。内容覆盖新媒体理论、交互设计、前端技术、竞赛实训与随笔杂谈，首页采用“一半笔记、一半杂志”的布局思路。</p>
+      <div class="detail-tags">
+        <span class="chip">HTML / CSS / JS</span><span class="chip">博客系统</span><span class="chip">分类筛选</span><span class="chip">站内搜索</span><span class="chip">内容运营</span>
+      </div>
+      <div class="detail-cover">
+        <img src="images/work2-cover.jpg" alt="个人博客封面：墨绿书桌上的笔记本电脑、咖啡、翻开的书与绿植">
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap detail-body">
+    <article class="detail-prose">
+      <h2 id="sec-intro">作品简介</h2>
+      <p>博客定位为“记录我的学习与生活”，面向网络与新媒体（智能传播）专业的学习轨迹。文章按新媒体理论、交互设计、前端技术、竞赛实训、随笔杂谈五类组织，既沉淀课程知识，也记录前端折腾与备赛过程。</p>
+
+      <h2 id="sec-features">主要功能</h2>
+      <ul>
+        <li><strong>文章列表与分类：</strong>首页展示全部文章，支持按分类筛选，每篇标注发布日期、阅读时长与阅读量。</li>
+        <li><strong>纯前端站内搜索：</strong>用建索引、按命中位置打分、关键词高亮三步实现，无需后端。</li>
+        <li><strong>杂志感首页：</strong>CSS Grid 双栏布局、hover 封面缩放、滚动进场动画。</li>
+        <li><strong>持续更新：</strong>已发布 16 篇文章，内容从传播理论延伸到交互与前端实践。</li>
+      </ul>
+
+      <h2 id="sec-posts">代表性文章</h2>
+      <ul>
+        <li>《信息茧房时代，我们还需要主动「破圈」吗》——结合桑斯坦理论与对比实验。</li>
+        <li>《不用框架，我把博客首页做成了一半笔记一半杂志》——布局与动效复盘。</li>
+        <li>《尼尔森十大可用性原则：逐条配一个界面案例》——交互设计基本功。</li>
+        <li>《纯前端站内搜索：建索引、打分、高亮三步走》——原生 JS 实现。</li>
+        <li>《校园新媒体运营一个月复盘：386 个粉丝教会我的事》——真实运营数据复盘。</li>
+      </ul>
+
+      <h2 id="sec-gain">我的收获</h2>
+      <p>这个作品让我把“学过的理论”和“能动手的技术”接在了一起：一方面用博客倒逼自己把传播学、交互设计知识写成可阅读的文章；另一方面在没有框架的情况下练习语义化结构、Grid 布局和原生 JS，也体会到内容分类与持续更新比一次性做页面更难。</p>
+    </article>
+
+    <aside class="detail-side">
+      <div class="side-card">
+        <h4>作品信息</h4>
+        <ul class="info-list">
+          <li><span class="k">类型</span><span class="v">课程作业 · 个人博客</span></li>
+          <li><span class="k">文章</span><span class="v">已发布 16 篇</span></li>
+          <li><span class="k">技术</span><span class="v">HTML / CSS / 原生 JS</span></li>
+          <li><span class="k">部署</span><span class="v">GitHub Pages</span></li>
+        </ul>
+        <nav class="side-toc" aria-label="本页目录">
+          <h5>本页目录</h5>
+          <a href="#sec-intro">作品简介</a>
+          <a href="#sec-features">主要功能</a>
+          <a href="#sec-posts">代表性文章</a>
+          <a href="#sec-gain">我的收获</a>
+        </nav>
+        <a class="btn btn-primary" href="https://zhuzzz1.github.io/assignment2.github.io/" target="_blank" rel="noopener noreferrer">在新窗口查看原作业 ↗</a>
+        <a class="btn btn-ghost" href="index.html#works">返回作品集</a>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="wrap detail-nav">
+    <a href="index01.html"><div class="dn-label">← 上一个作品</div><div class="dn-title">01 · 西游记名著鉴赏</div></a>
+    <a class="dn-next" href="index03.html"><div class="dn-label">下一个作品 →</div><div class="dn-title">03 · 传播学三理论交互讲解</div></a>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 朱悦欣 · 个人网站（课程作业 assignment5）</div>
+  </footer>
+  <script src="other/main.js"></script>
+</body>
+</html>
