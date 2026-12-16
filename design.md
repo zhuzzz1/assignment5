@@ -1,7 +1,7 @@
 # 设计规范 Design.md
 
 > 项目：朱悦欣个人网站（assignment5）
-> 版本：v1.8（2026-12-15）
+> 版本：v1.9（2026-12-16）
 > 适用范围：`index.html`、`index01~04.html`、`other/style.css`
 
 ## 1. 设计定位
@@ -69,9 +69,10 @@
 - **技术**：`three.js r187`（`other/papercraft/three/`，含 `three/addons/renderers/CSS3DRenderer.js`）+ papercraft 纸艺库（`other/papercraft/lib/`）+ harness（`templates/harness.js`）+ 自定义场景 `templates/scene-nanyang.js`；import map 映射 `three`、`three/addons/`、`papercraft/`（值必须以 `./` 开头，裸路径会被浏览器忽略）。
 - **降级**：屏宽 ≤900px、`prefers-reduced-motion: reduce` 或无 WebGL 时不启用 CSS3D 与场景物件，`.stage-*` / `#works` / `#resume` / `#contact` 以普通纸卡在正文流中依原顺序平铺（作品 4 卡 → 简历基本信息 / 技能 / 3 段实践 / 6 奖项 → 联系区），纸标签与底部提示条隐藏；无 WebGL 另显示 `#world-fallback` 静态渐变；减弱动效时纸片不弹出、无漂浮叶/鸟、小猪不蹦跳、CSS 动效全关。
 - **纸艺开合**：`autoOpen:false`，由 `H.cue(0.08, () => H.setOpen(true))` 自动打开一次，点空白画布不会误折叠。
-- **资源版本**：`index.html` 中 `style-nanyang.css`、`main.js`、`scene-nanyang.js` 及动态 `import()` 统一带 `?v=19`，避免浏览器缓存旧版。
+- **资源版本**：`index.html` 中 `style-nanyang.css`、`main.js`、`scene-nanyang.js` 及动态 `import()` 统一带 `?v=20`，避免浏览器缓存旧版。
 - **加载幕（v1.8）**：`index.html` `<head>` 内联 `#c3d-boot-css` 与同步判定脚本——条件与场景启用 CSS3D 完全一致（非 `file:`、`min-width:901px`、非 `prefers-reduced-motion`、有 WebGL，探测上下文当即释放）；满足则给 `<html>` 加 `c3d-pending`：`#c3d-boot`（z 9998）淡入、锁滚动，显示纸质小卡（朱砂小标 + 墨绿宋体标题「南洋小村落正在搭起来」+ 金→陶土红进度条 + 说明 + 虚线内框）；`scene-nanyang.js` 置位 `has-css3d` 时调用 `__c3dBootDone()` 撤类，幕用 0.55s 淡出露出正在展开的村庄。失败 / 错误 / 12 秒超时同样撤幕回到普通纸卡流。因内联在 HTML，不依赖外部样式缓存。
 - **预加载（v1.8）**：12 条 `<link rel="modulepreload">` 对应场景的全部静态依赖（模板、harness、three 及 core、CSS3DRenderer、paperkit-2d/3d、paper-life、paper-motion、paper-sound、countryside、built-ground）；**`<script type="importmap">` 必须排在所有 `modulepreload` 之前**，否则浏览器会忽略 import map，裸路径 `three` 无法解析。
+- **社交物件（v1.9）**：`buildRedBook` 用 5 层纸雕（书页 / 红封面 / 深红书脊 / 奶白书名签「小红书 + ID」/ 金色书签带），`buildBeanPile` 用 6 颗深色椭圆豆（青 / 玫红高光）散落叠放；位置在木屋左前 `(-9,-4)` 与 `(-11.2,-4)`，避开 Hero 卡和前景叶。`addTarget({href})` 把纸标签变成普通 `<a>`，物件 `pointerup` 命中后直接 `window.open`，其余物件仍开灯箱；标签 `kind=xhs/dy` 用红 / 抖音色圆点。
 - **离线**：three.js（含 CSS3DRenderer）与纸艺库全部本地化，无 CDN 依赖；课堂断网可正常渲染。
 
 ## 3. 字体与排版

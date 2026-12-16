@@ -1,6 +1,6 @@
 # 技能 Skills.md
 
-> 版本：v1.8（2026-12-15）。本文件分两部分：**A. 本项目协作所需的 Agent / 工具技能**（供 WorkBuddy、豆包工作、Codex、ds harness 等读取）；**B. 站长本人可展示的专业技能**（与首页简历区一致）。
+> 版本：v1.9（2026-12-16）。本文件分两部分：**A. 本项目协作所需的 Agent / 工具技能**（供 WorkBuddy、豆包工作、Codex、ds harness 等读取）；**B. 站长本人可展示的专业技能**（与首页简历区一致）。
 
 ## A. 项目协作技能（Agent / 工具侧）
 
@@ -44,7 +44,7 @@ python3 -m http.server 8000
 npx serve .
 
 # 打包交付（在 assignment5 的上一级目录；不含临时脚本与过程截图）
-zip -r assignment5-个人网站-v1.8.zip assignment5 -x "*.DS_Store" -x "预览截图/_*" -x "_*.js"
+zip -r assignment5-个人网站-v1.9.zip assignment5 -x "*.DS_Store" -x "预览截图/_*" -x "_*.js"
 
 # 校验外链（示例）
 curl -I -L "https://zhuzzz1.github.io/"

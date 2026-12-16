@@ -163,7 +163,9 @@ const SPOTS = {
   work3: { x: 3.4, z: 1.0, yaw: 0.2 },
   work4: { x: -12.6, z: -2.6, yaw: -0.34 },
   pig:   { x: -0.4, z: 0.2, yaw: 0.1 },
-  mail:  { x: 1.6, z: -4.6, yaw: -0.16 }
+  mail:  { x: 1.6, z: -4.6, yaw: -0.16 },
+  xhs:   { x: -9.0, z: -4.0, yaw: 0.22 },   // 小红书：木屋左前方的红色小书本
+  dy:    { x: -11.2, z: -4.0, yaw: -0.18 }  // 抖音：书本左侧散落的一小堆豆子
 };
 const keepOut = [];
 const mark = (x, z, r) => keepOut.push([x, z, r]);
@@ -180,6 +182,8 @@ function buildWorld() {
   mark(SPOTS.work4.x, SPOTS.work4.z, 1.9);
   mark(SPOTS.pig.x, SPOTS.pig.z, 1.8);
   mark(SPOTS.mail.x, SPOTS.mail.z, 1.6);
+  mark(SPOTS.xhs.x, SPOTS.xhs.z, 1.7);
+  mark(SPOTS.dy.x, SPOTS.dy.z, 1.6);
 
   // 南洋木屋：box-fold 立体屋（陶土红瓦顶、做旧墙、藤黄窗光），纸片铰链升起
   const houseColors = { wall: C.wall, roof: C.roof, window: C.window, door: C.woodDeep, ink: C.ink };
@@ -469,25 +473,96 @@ function buildMailbox(spot) {
   return { hd, top: 3.8 * scale };
 }
 
+// —— 小红书：红色封面的小书本（分层纸雕：书页 / 封面 / 书脊 / 书名签 / 书签带） ——
+const bookCoverPrint = (P) => {
+  P.gradient('#cf4a42', '#a92f31', 0.42);
+  P.marks('dab', { color: P2.rgba('#7d2026', 0.28), size: 0.055, density: 0.55 });
+  P.innerShade(P2.shade('#7d2026', -0.35), { alpha: 0.42, blurPx: 7 });
+};
+const bookPagePrint = (P) => {
+  P.gradient('#fbf1d8', '#d9c9a5', 0.35);
+  P.marks('hatch', { color: P2.rgba('#9c8b68', 0.38), size: 0.05, angle: 0.02, width: 1 });
+  P.innerShade(P2.shade('#8f7c5c', -0.25), { alpha: 0.28, blurPx: 4 });
+};
+const bookSpinePrint = (P) => {
+  P.gradient('#9e2b30', '#741d25', 0.5);
+  P.marks('hatch', { color: P2.rgba('#4e141b', 0.35), size: 0.06, angle: 0.03 });
+};
+const bookLabelPrint = (P) => {
+  P.gradient('#fff6df', '#eadbb8', 0.32);
+  P.text('小红书', 0, 2.48, { size: 0.5, weight: 800, color: '#b52f34' });
+  P.text('3863687885', 0, 1.9, { size: 0.22, weight: 600, color: '#7b3a32' });
+  P.innerShade(P2.shade('#9c7b4f', -0.2), { alpha: 0.24, blurPx: 4 });
+};
+function buildRedBook(spot) {
+  const w = 2.7, h = 3.6, scale = 0.88;
+  const layers = [
+    { pts: rrPts(-w / 2, 0, w / 2, h, 0.12, 4), paint: bookPagePrint, z: 0 },
+    { pts: rrPts(-w / 2, 0, w / 2 - 0.12, h - 0.08, 0.1, 4), paint: bookCoverPrint, z: 0.12 },
+    { pts: rrPts(-w / 2, 0, -w / 2 + 0.28, h - 0.08, 0.05, 3), paint: bookSpinePrint, z: 0.18 },
+    { pts: rrPts(-0.96, 1.24, 0.96, 3.06, 0.12, 4), paint: bookLabelPrint, z: 0.24 },
+    { pts: rrPts(0.78, 2.7, 0.98, 3.56, 0.02, 2), paint: goldPrint, z: 0.3 }
+  ];
+  const node = layeredCard(layers, H.cardOpts(spot.x, spot.z, scale, null, 1));
+  const hd = popup(null, null, { node, height: h, x: spot.x, z: spot.z, yaw: spot.yaw, scale, solid: 1.1 });
+  return { hd, top: h * scale };
+}
+
+// —— 抖音：散落的一小堆豆子（深色豆身 + 青色/玫红高光，呼应抖音品牌色） ——
+const beanPrint = (accent) => (P) => {
+  P.gradient('#303a3c', '#151d22', 0.45);
+  P.marks('dab', { color: P2.rgba('#080d12', 0.35), size: 0.06, density: 0.6 });
+  P.draw((g) => {
+    const b = P.box, cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
+    g.fillStyle = accent;
+    g.beginPath(); g.ellipse(cx - b.w * 0.12, cy - b.h * 0.12, b.w * 0.16, b.h * 0.08, -0.35, 0, Math.PI * 2); g.fill();
+    g.fillStyle = P2.rgba('#f7e9cf', 0.6);
+    g.beginPath(); g.ellipse(cx + b.w * 0.1, cy + b.h * 0.14, b.w * 0.06, b.h * 0.035, -0.2, 0, Math.PI * 2); g.fill();
+  });
+  P.innerShade(P2.shade('#05090c', -0.2), { alpha: 0.5, blurPx: 5 });
+};
+function buildBeanPile(spot) {
+  const h = 1.9, scale = 0.95;
+  const bean = (cx, cy, rx, ry, a) => ellipsePts(0, 0, rx, ry, 22)
+    .map(([x, y]) => [cx + x * Math.cos(a) - y * Math.sin(a), cy + x * Math.sin(a) + y * Math.cos(a)]);
+  const beans = [
+    [-1.05, 0.62, 0.52, 0.32, -0.35], [-0.25, 1.12, 0.5, 0.33, 0.25],
+    [0.66, 0.72, 0.49, 0.31, -0.2], [0.12, 0.38, 0.51, 0.32, 0.4],
+    [1.16, 0.28, 0.37, 0.24, 0.2], [-0.92, 0.2, 0.33, 0.22, -0.1]
+  ];
+  const layers = beans.map((b, i) => ({ pts: bean(...b), paint: beanPrint(i % 2 ? '#fe2c55' : '#25d4ae'), z: 0.08 + i * 0.055 }));
+  const node = layeredCard(layers, H.cardOpts(spot.x, spot.z, scale, null, 1));
+  const hd = popup(null, null, { node, height: h, x: spot.x, z: spot.z, yaw: spot.yaw, scale, solid: 0.7 });
+  return { hd, top: h * scale };
+}
+
+// 社交平台直达链接：只有「小红书号 / 抖音号」时，平台官网没有可猜测的稳定主页 URL，
+// 因此打开平台官方搜索页并自动填入账号；手机浏览器通常提供「在 App 中打开」。
+const SOCIAL_LINKS = {
+  xhs: 'https://www.xiaohongshu.com/search_result?keyword=3863687885&source=web_explore_feed',
+  dy: 'https://www.douyin.com/search/1457869871'
+};
+
 // —— 建对象 + 生成标签 + 点击命中 ——
 const INTERACTIVE = [];
 const labelHost = document.getElementById('scene-labels');
-function addTarget({ id, title, label, kind, anchor, group }) {
+function addTarget({ id, title, label, kind, anchor, group, href }) {
   let el = null;
   if (labelHost) {
-    el = document.createElement('button');
-    el.type = 'button';
+    el = document.createElement(href ? 'a' : 'button');
+    if (href) { el.href = href; el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+    else el.type = 'button';
     el.className = 'scene-tag' + (kind ? ' tag-' + kind : '');
     el.innerHTML = '<span class="dot"></span>' + label;
-    el.setAttribute('aria-label', label + '（放大查看）');
+    el.setAttribute('aria-label', label + (href ? '（新窗口打开）' : '（放大查看）'));
     el.addEventListener('click', (ev) => {
       ev.stopPropagation();
-      if (typeof window.openC3dZoom === 'function') window.openC3dZoom(id, title);
+      if (!href && typeof window.openC3dZoom === 'function') window.openC3dZoom(id, title);
     });
     labelHost.appendChild(el);
   }
-  const rec = { id, title, el, anchor, group };
-  if (group) group.userData.c3dId = id;
+  const rec = { id, title, el, anchor, group, href };
+  if (group) { group.userData.c3dId = id; if (href) group.userData.c3dHref = href; }
   INTERACTIVE.push(rec);
   return rec;
 }
@@ -501,6 +576,10 @@ const pigObj = buildPig(SPOTS.pig);
 addTarget({ id: 'c3d-resume', title: '✦ 小猪的悄悄话 · 个人简历', label: '脆皮烤乳朱 · 看简历', kind: 'pig', anchor: new THREE.Vector3(SPOTS.pig.x, pigObj.top + 0.35, SPOTS.pig.z), group: pigObj.hd.group });
 const mailObj = buildMailbox(SPOTS.mail);
 addTarget({ id: 'c3d-contact', title: '✦ 村口信箱 · 联系我', label: '小信箱 · 联系我', kind: 'mail', anchor: new THREE.Vector3(SPOTS.mail.x, mailObj.top + 0.3, SPOTS.mail.z), group: mailObj.hd.group });
+const bookObj = buildRedBook(SPOTS.xhs);
+addTarget({ id: 'c3d-social-xhs', title: '小红书 · 3863687885', label: '小红书 · 3863687885', kind: 'xhs', href: SOCIAL_LINKS.xhs, anchor: new THREE.Vector3(SPOTS.xhs.x, bookObj.top + 0.35, SPOTS.xhs.z), group: bookObj.hd.group });
+const beanObj = buildBeanPile(SPOTS.dy);
+addTarget({ id: 'c3d-social-dy', title: '抖音 · 1457869871', label: '抖音 · 1457869871', kind: 'dy', href: SOCIAL_LINKS.dy, anchor: new THREE.Vector3(SPOTS.dy.x - 0.4, beanObj.top + 1.05, SPOTS.dy.z), group: beanObj.hd.group });
 
 // 标签投影：每帧把世界锚点投到屏幕上（标签是普通 HTML，字号稳定清晰、可键盘聚焦）
 const _pv = new THREE.Vector3();
@@ -561,7 +640,10 @@ addEventListener('pointerup', (e) => {
   if (document.body.classList.contains('zoom-lock')) return;
   if (e.target && e.target.closest && e.target.closest('.zoom-modal, .site-header, a, button, #css3d-layer')) return;
   const hit = pickTarget(e.clientX, e.clientY);
-  if (hit && typeof window.openC3dZoom === 'function') window.openC3dZoom(hit.id, hit.title);
+  if (hit) {
+    if (hit.href) window.open(hit.href, '_blank', 'noopener,noreferrer');
+    else if (typeof window.openC3dZoom === 'function') window.openC3dZoom(hit.id, hit.title);
+  }
 });
 
 // ---- 6b. CSS3D 立体文字卡：文字真正进入 3D 世界，与纸艺同处一个空间 ----------

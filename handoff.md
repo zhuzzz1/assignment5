@@ -1,12 +1,18 @@
 # 交接说明 Handoff.md
 
 > 项目：朱悦欣个人网站（assignment5）
-> 版本：v1.8（2026-12-15）
+> 版本：v1.9（2026-12-16）
 > 用途：交给下一个 Agent（WorkBuddy / 豆包工作 / Codex / ds harness）或本人继续迭代、部署与汇报。
 
 ## 1. 当前状态（2026-12-15）
 
 - **站点已成型**：`assignment5/` 下含首页 `index.html`、4 个作品详情页 `index01~04.html`、`images/`（头像、favicon、作品 01/02/03 封面、作品 04 配图）、`other/`（`style.css` 详情页样式、`style-nanyang.css` 首页 3D 皮肤、`main.js`、`papercraft/` 3D 引擎）。
+- **本轮补充（v1.9）已完成 —— 社交账号做成村里可点的红书与豆子**：
+  1. `index.html` 联系区新增小红书 / 抖音两个按钮（可见账号 ID、`target="_blank" rel="noopener noreferrer"`），并加说明「社交按钮会在新窗口打开平台搜索页；手机端可选择在 App 中打开」；底部场景提示补「红书与豆子直达社交平台」。
+  2. `scene-nanyang.js` 新增 `buildRedBook`（红色封面 / 书页 / 书脊 / 书名签 / 书签带，`P.text` 写「小红书」与 ID）与 `buildBeanPile`（6 颗深色豆子，青 / 玫红高光呼应抖音）；位置 `SPOTS.xhs=(-9,-4)`、`SPOTS.dy=(-11.2,-4)`，已避开前景叶与 Hero 卡，实测两者清晰可见。
+  3. `addTarget` 新增 `href`：有链接时标签渲染为 `<a target="_blank" rel="noopener noreferrer">`，`pointerup` 命中物件后 `window.open(href, "_blank", "noopener,noreferrer")`；无链接仍走原灯箱。标签 `kind=xhs/dy` 有专属配色。
+  4. 链接口径：只有账号 ID，平台官网无法可靠拼出个人主页；因此小红书用 `https://www.xiaohongshu.com/search_result?keyword=3863687885&source=web_explore_feed`，抖音用 `https://www.douyin.com/search/1457869871`。如本人后续提供主页分享链接，替换 `SOCIAL_LINKS` 与 `index.html` 两个按钮 `href` 即可。
+  5. 资源 `?v=20`。实测：8 个标签齐全，红书 / 豆子标签与物件本体点击均打开正确平台；联系面板两个按钮正确；390 降级可见且无横向溢出；0 报错。
 - **本轮补充（v1.8）已完成 —— 首屏不再先闪平面纸卡（加载幕 + 预加载）**：
   1. `index.html` `<head>` 新增内联 `<style id="c3d-boot-css">` 与同步 `<script>`：按与 `scene-nanyang.js` 完全一致的条件（非 file://、`min-width:901px`、非 `prefers-reduced-motion`、有 WebGL，探测后立即 `loseContext()` 释放）给 `<html>` 加 `c3d-pending`，显示 `#c3d-boot` 纸质加载卡（不依赖外部 CSS，内联在页面里）。
   2. `scene-nanyang.js` 在 `has-css3d` 置位处调用 `window.__c3dBootDone()` 撤幕（CSS 0.55s 淡出），`catch` 与「未启用 CSS3D」分支同样撤幕；`index.html` 的 `import().catch` 与 error 监听也撤幕；另有 12 秒兜底定时器。
@@ -197,5 +203,6 @@ python3 -m http.server 8000
 | v1.4 | 2026-12-15 | 首页改为南洋复古森系 3D 纸艺风格（基于 xikhar/papercraft MIT skill）：整页热带雨林树屋 3D 世界、three.js r187 + 纸艺库本地化、墨绿主色 + 陶土红高亮、style-nanyang.css、3D 降级与减弱动效、移动端适配；内容与链接事实不变；仅改首页（详情页仍 v1.3）；同步全部 8 份文档 |
 | v1.5 | 2026-12-15 | 文字真正进入 3D 空间：本地化 CSS3DRenderer，与 WebGL 共用相机，Hero/数据/头像做成立体纸卡并按深度被前景叶穿插遮挡；滚动淡出不挡正文；窄屏/减弱动效降级；修复 320px 溢出、联系区补可见邮箱；事实/外链/奖项不变；同步全部 8 份文档 |
 | v1.6 | 2026-12-15 | **内容缩成场景微缩纸牌 + 点击放大**：首屏 Hero/数据/头像三张 CSS3D 卡缩小、贴地嵌进雨林场景并加「点击放大」角标；点击弹出居中放大灯箱展示完整内容（链接可点、Esc/遮罩关闭、锁定滚动、焦点管理）；小卡内链接不误触跳转；`paper-music.js` 等无用文件清理；新增 `START-PREVIEW.bat` 一键本地预览、资源引用加 `?v=16` 防缓存、文档注明「必须走 http(s)，勿双击 file://」；正文/事实/外链/奖项不变；同步全部 8 份文档 |
+| v1.9 | 2026-12-16 | **社交账号进村**：红色小书本＝小红书 3863687885，散落豆子＝抖音 1457869871；点物件或纸标签新窗口打开平台官方搜索页；联系面板与手机降级版同步加入账号按钮；`addTarget` 支持 `href` 直达；`?v=20`；同步 8 份文档 |
 | v1.8 | 2026-12-15 | **首屏加载幕 + 模块并行预加载**：桌面首次打开先显示内联纸质加载卡「南洋小村落正在搭起来」，3D 就绪后淡出，消除「先平面几秒后立体的闪跳」；12 条 `modulepreload` 并行下载场景模块；import map 前置；失败 / 超时自动撤幕；`?v=19`；事实与降级不变；同步 8 份文档 |
 | v1.7 | 2026-12-15 | **作品集 / 简历 / 联系收进首页 3D 村庄，变成可点击物件**：4 个纸雕宝箱散落村庄（点开＝作品 01～04 卡，含「查看作品」外链）；门口粉色剪纸小猪「脆皮烤乳朱」点开＝完整个人简历（宽版灯箱，含 6 奖项）；木屋前小信箱点开＝联系我（邮箱可见、`mailto:`、GitHub 按钮）；每件物件配可键盘聚焦的纸标签（相机投影定位），标签与物件本体皆可点（Raycaster 求交、拖动不误触）；`has-css3d` 下三区块与页脚/滚动提示收起，首页单屏，源 DOM 保留作克隆源与降级内容；灯箱支持按物件标题与宽版、导航与 `#works|#resume|#contact` 拦截为开面板、带锚点进入自动弹面板；资源 `?v=18`；390 / 320 / 减弱动效仍为普通卡片流；事实、外链 rel、隐私不变；同步全部 8 份文档 |
