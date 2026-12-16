@@ -6,7 +6,7 @@
   <title>朱悦欣 · 个人网站 | 简历与作品集</title>
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <meta name="description" content="朱悦欣的个人网站：西北大学新闻传播学院网络与新媒体（智能传播）专业，个人简历与四次课程作业作品集。">
-  <link rel="stylesheet" href="other/style-nanyang.css?v=19">
+  <link rel="stylesheet" href="other/style-nanyang.css?v=20">
   <!-- import map 必须在任何 modulepreload / module 脚本之前声明，否则裸路径（three / papercraft/）无法解析 -->
   <script type="importmap">{"imports":{
     "three":"./other/papercraft/three/three.module.js",
@@ -14,7 +14,7 @@
     "papercraft/":"./other/papercraft/"
   }}</script>
   <!-- 3D 村庄所需模块的预加载：与 scene-nanyang.js 的静态 import 一一对应，让浏览器在解析 HTML 时就开始并行下载，缩短等待 -->
-  <link rel="modulepreload" href="other/papercraft/templates/scene-nanyang.js?v=19">
+  <link rel="modulepreload" href="other/papercraft/templates/scene-nanyang.js?v=20">
   <link rel="modulepreload" href="other/papercraft/templates/harness.js">
   <link rel="modulepreload" href="other/papercraft/three/three.module.js">
   <link rel="modulepreload" href="other/papercraft/three/three.core.js">
@@ -121,7 +121,7 @@
       window.addEventListener('error', function (e) {
         if (e && e.message && /papercraft|three|css3d|module/i.test(e.message)) { if (window.__c3dBootDone) window.__c3dBootDone(); fallback(); }
       });
-      import('./other/papercraft/templates/scene-nanyang.js?v=19').catch(function () { if (window.__c3dBootDone) window.__c3dBootDone(); fallback(); });
+      import('./other/papercraft/templates/scene-nanyang.js?v=20').catch(function () { if (window.__c3dBootDone) window.__c3dBootDone(); fallback(); });
     })();
   </script>
 
@@ -423,6 +423,14 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             邮箱联系
           </a>
+          <a class="btn btn-ghost social-btn social-xhs" href="https://www.xiaohongshu.com/search_result?keyword=3863687885&amp;source=web_explore_feed" target="_blank" rel="noopener noreferrer" title="打开小红书并搜索小红书号 3863687885">
+            <span class="social-icon" aria-hidden="true">红</span>
+            <span class="social-copy"><b>小红书</b><small>3863687885</small></span>
+          </a>
+          <a class="btn btn-ghost social-btn social-dy" href="https://www.douyin.com/search/1457869871" target="_blank" rel="noopener noreferrer" title="打开抖音并搜索抖音号 1457869871">
+            <span class="social-icon" aria-hidden="true">抖</span>
+            <span class="social-copy"><b>抖音</b><small>1457869871</small></span>
+          </a>
           <a class="btn btn-ghost" href="https://zhuzzz1.github.io/assignment5/" target="_blank" rel="noopener noreferrer" title="本作业部署后的 GitHub Pages 地址（部署前为 404）">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
             我的 GitHub Pages
@@ -439,6 +447,7 @@
             回到作品集
           </a>
         </div>
+        <p class="contact-social-note">社交按钮会在新窗口打开平台搜索页；手机端可选择「在 App 中打开」。</p>
       </div>
     </div>
   </section>
@@ -455,7 +464,7 @@
   <!-- ============ 场景物件标签（由 scene-nanyang.js 按 3D 投影定位） ============ -->
   <div id="scene-labels"></div>
   <div class="scene-hint" aria-hidden="true">
-    <span class="scene-hint-main">点击村里的小纸牌放大阅读 · 宝箱开启作品 · 小猪看简历 · 信箱联系我</span>
+    <span class="scene-hint-main">点击村里的小纸牌放大阅读 · 宝箱开启作品 · 小猪看简历 · 信箱联系我 · 红书与豆子直达社交平台</span>
     <span class="scene-hint-copy">© 2026 朱悦欣 · 课程作业 assignment5</span>
   </div>
 
@@ -471,6 +480,6 @@
     </div>
   </div>
 
-  <script src="other/main.js?v=19"></script>
+  <script src="other/main.js?v=20"></script>
 </body>
 </html>
